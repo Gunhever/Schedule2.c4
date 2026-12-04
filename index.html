@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول السادس العلمي</title>
+<style>
+body{font-family:Tahoma,sans-serif;max-width:600px;margin:auto;padding:16px;background:#eef2f1;color:#14282a;text-align:center}
+input,button{font:inherit;font-size:17px;padding:10px 14px;margin:4px;border-radius:10px;border:1px solid #9bb}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px;font-size:18px}
+th,td{border:1px solid #bbb;padding:10px 4px}
+th{color:#fff}
+</style>
+<h2>جدول الصف السادس العلمي</h2>
+<input id="q" placeholder="اكتب اليوم، مثلاً: الأحد">
+<button onclick="find()">اعرض</button>
+<div id="b"></div>
+<div id="out"></div>
+<script>
+const D=[
+["الأحد","احد","#b0451d","إنكليزي:حيدر,إسلامية:علي,أحياء:جواد,كيمياء:مروة,فيزياء:حسن"],
+["الاثنين","اثنين","#285c17","رياضيات:نور,إنكليزي:حيدر,أحياء:جواد,عربي:علاء,إسلامية:علي"],
+["الثلاثاء","ثلاثاء","#722f10","إنكليزي:حيدر,فيزياء:حسن,كيمياء:مروة,رياضيات:نور,عربي:علاء"],
+["الأربعاء","اربعاء","#66500f","رياضيات:نور,كيمياء:مروة,عربي:علاء,إنكليزي:حيدر,فيزياء:حسن"],
+["الخميس","خميس","#12305c","كيمياء:مروة,رياضيات:نور,أحياء:جواد,إنكليزي:حسن,عربي:علاء"]
+];
+const N=["الأولى","الثانية","الثالثة","الرابعة","الخامسة"];
+function show(i){
+  const d=D[i];
+  let h="<h3>"+d[0]+"</h3><table><tr style='background:"+d[2]+"'><th>الحصة<th>المادة<th>المدرس</tr>";
+  d[3].split(",").forEach((x,n)=>{const p=x.split(":");h+="<tr><td>"+N[n]+"<td>"+p[0]+"<td>"+p[1]});
+  out.innerHTML=h+"</table>";
+}
+function find(){
+  const k=q.value.trim().replace(/[أإآ]/g,"ا").replace(/^يوم\s*/,"").replace(/^ال/,"");
+  const i=D.findIndex(d=>d[1]===k);
+  if(i>=0)show(i);
+  else out.innerHTML=/^(جمع[ةه]|سبت)$/.test(k)?"<h3>عطلة، ماكو دروس</h3>":"<h3>اكتب اسم يوم صحيح</h3>";
+}
+D.forEach((d,i)=>{const x=document.createElement("button");x.textContent=d[0];x.onclick=()=>show(i);b.append(x)});
+q.onkeydown=e=>{if(e.key==="Enter")find()};
+</script>
+</html>
